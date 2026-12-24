@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <h1>Live air quality, heat pockets, and citizen dossiers.</h1>
+  <p>Filtered Malaysian environmental context backed by DOE APIMS/IPU fixtures and cooling refuges.</p>
+</section>
+
+<div id="map" class="map-frame"></div>
+
+<section class="card">
+  <h2>Recent Incident Reports</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Reference</th>
+        <th>Title</th>
+        <th>District</th>
+        <th>Category</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in reports %}
+      <tr>
+        <td class="mono">{{ r.reference_code }}</td>
+        <td><a href="{% url 'queue_detail' r.pk %}">{{ r.title }}</a></td>
+        <td>{{ r.district }}</td>
+        <td>{{ r.get_category_display }}</td>
+        <td>{{ r.get_status_display }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">Run <code>python manage.py seed_malaysia_data</code> to populate demo records.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const map = L.map("map").setView([3.12, 101.72], 8);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    attribution: "&copy; OpenStreetMap &copy; CARTO"
+  }).addTo(map);
+  {% for s in stations %}
+    L.marker([{{ s.lat }}, {{ s.lng }}]).bindPopup("<b>{{ s.name }}</b><br/>IPU {{ s.ipu }} ({{ s.band }})").addTo(map);
+  {% endfor %}
+  {% for r in reports %}
+    L.circleMarker([{{ r.lat }}, {{ r.lng }}], { radius: 8, color: "#1B5E42", fillOpacity: 0.9 })
+      .bindPopup("<b>{{ r.title|escapejs }}</b><br/><a href='{% url 'queue_detail' r.pk %}'>Open Queue</a>")
+      .addTo(map);
+  {% endfor %}
+</script>
+{% endblock %}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}TeduhMY — Civic Microclimate &amp; Canopy Co-Pilot{% endblock %}</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/css/teduhmy.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="{% url 'dashboard' %}" class="brand">TeduhMY</a>
+        <nav class="nav">
+          <a href="{% url 'dashboard' %}">Map &amp; Feed</a>
+          <a href="{% url 'report_new' %}">Report Incident</a>
+          <a href="{% url 'advisor' %}">Commute Advisor</a>
+        </nav>
+        <a href="{% url 'report_new' %}" class="btn-primary">New Report</a>
+      </div>
+    </header>
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

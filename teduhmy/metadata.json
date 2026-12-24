@@ -1,0 +1,6 @@
+{
+  "name": "TeduhMY",
+  "description": "Civic microclimate and canopy co-pilot for Malaysia — multimodal incident triage, APIMS/IPU environmental context, SISPAA/Majlis escalation packets, and cool commute planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

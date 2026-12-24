@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <h1>Cool &amp; Clean Commute Advisor</h1>
+  <p>{{ station.name }} ({{ station.station_code }}) — IPU {{ station.ipu }} ({{ station.band }})</p>
+</section>
+<div class="row-2">
+  <section class="card">
+    <h2>DOE / KPM / KKM Guidance</h2>
+    <p><strong>School Outdoor Rule:</strong> {{ rules.school_outdoor_rule }}</p>
+    <p><strong>KKM Mask Guidance:</strong> {{ rules.kkm_mask_guidance }}</p>
+    <p><strong>Hydration Rule:</strong> {{ rules.hydration_rule }}</p>
+  </section>
+  <section class="card">
+    <h2>Time Window Heat Comparison</h2>
+    <p><strong>{{ hour_a }}:00</strong> — Heat Index {{ heat_a.heat_index_c }}°C ({{ heat_a.warning }})</p>
+    <p><strong>{{ hour_b }}:00</strong> — Heat Index {{ heat_b.heat_index_c }}°C ({{ heat_b.warning }})</p>
+  </section>
+</div>
+<section class="card">
+  <h2>Nearest Cooling Spots</h2>
+  <ul>
+    {% for spot in spots %}
+      <li><strong>{{ spot.name }}</strong> · {{ spot.shade_rating }} ({{ spot.operating_hours }})</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

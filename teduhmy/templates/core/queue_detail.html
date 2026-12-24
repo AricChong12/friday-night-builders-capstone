@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <h1>{{ report.reference_code }} — {{ report.title }}</h1>
+  <p>{{ report.mukim_taman }}, {{ report.district }} · Status: {{ report.get_status_display }}</p>
+  <div class="actions">
+    <a class="btn-outline" href="{% url 'export_packet' report.pk 'json' %}">Export JSON</a>
+    <a class="btn-outline" href="{% url 'export_packet' report.pk 'md' %}">Export Markdown</a>
+    <button type="button" class="btn-outline" onclick="window.print()">Printable Brief</button>
+  </div>
+</section>
+
+<div class="row-2">
+  <section class="card">
+    <h2>Original Evidence</h2>
+    <p>{{ report.description }}</p>
+    <p class="mono">GPS: {{ report.lat }}, {{ report.lng }}</p>
+    {% if report.photo %}<img src="{{ report.photo.url }}" alt="{{ report.title }}" style="max-width:100%;border-radius:8px;" />{% endif %}
+    {% if latest_run %}
+      <h3>Agent Trace ({{ latest_run.duration_ms }} ms)</h3>
+      <ul>
+        {% for step in latest_run.steps.all %}
+          <li><strong>{{ step.step_order }}. {{ step.step_name }}</strong> — {{ step.reasoning_summary }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+
+  <form method="post" class="card form-grid">
+    {% csrf_token %}
+    <h2>Editable Escalation Draft (BM + EN)</h2>
+    <label>Primary Agency <input name="primary_agency" value="{{ report.primary_agency }}" /></label>
+    <label>Channel <input name="escalation_channel" value="{{ report.escalation_channel }}" /></label>
+    <label>Subjek (BM) <input name="subject_bm" value="{{ report.subject_bm }}" /></label>
+    <label>Ringkasan (BM) <textarea name="summary_bm" rows="3">{{ report.summary_bm }}</textarea></label>
+    <label>Subject (EN) <input name="subject_en" value="{{ report.subject_en }}" /></label>
+    <label>Summary (EN) <textarea name="summary_en" rows="3">{{ report.summary_en }}</textarea></label>
+    <label>Reviewer Notes <input name="reviewer_notes" value="{{ report.reviewer_notes }}" /></label>
+    <div class="actions">
+      <button type="submit" name="action" value="approve" class="btn-primary">Approve Packet</button>
+      <button type="submit" name="action" value="save" class="btn-outline">Save Edits</button>
+      <button type="submit" name="action" value="revise" class="btn-outline">Request Revision</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

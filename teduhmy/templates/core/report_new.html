@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <h1>Report &amp; Triage Workbench</h1>
+  <p>Submit a photo and bilingual Malay/English/Manglish note to run the 4-step TeduhMY Gemini agent workflow.</p>
+</section>
+{% if error %}
+  <div class="alert">{{ error }}</div>
+{% endif %}
+<form method="post" enctype="multipart/form-data" class="card form-grid">
+  {% csrf_token %}
+  <label>Taman / Mukim <input name="mukim_taman" required value="Taman Semarak, Nilai" /></label>
+  <label>District <input name="district" required value="Nilai" /></label>
+  <label>State <input name="state" required value="Negeri Sembilan" /></label>
+  <div class="row-2">
+    <label>Latitude <input name="lat" type="number" step="any" required value="2.8195" /></label>
+    <label>Longitude <input name="lng" type="number" step="any" required value="101.8068" /></label>
+  </div>
+  <label>Incident Photo <input name="photo" type="file" accept="image/*" /></label>
+  <label>Description (BM / EN / Manglish)
+    <textarea name="description" rows="4" required placeholder="Asap tebal sejak pagi dekat simpang Taman Semarak..."></textarea>
+  </label>
+  <button type="submit" class="btn-primary">Run Triage &amp; Draft Packet</button>
+</form>
+{% endblock %}

@@ -1,0 +1,33 @@
+:root {
+  --bg: #f7f8f7;
+  --surface: #ffffff;
+  --border: #e2e6e2;
+  --ink: #111c17;
+  --muted: #4a5a52;
+  --accent: #1b5e42;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+.topbar { background: #fff; border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
+.nav { display: flex; gap: 20px; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav a:hover { color: var(--ink); }
+.container { max-width: 1240px; margin: 0 auto; padding: 28px 24px; }
+.page-head { margin-bottom: 24px; }
+.page-head h1 { margin: 0 0 6px; font-size: 28px; }
+.page-head p { margin: 0; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.map-frame { height: 420px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 20px; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eef1ee; }
+.mono { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.form-grid { display: grid; gap: 14px; }
+.form-grid label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; }
+.form-grid input, .form-grid textarea { padding: 9px 12px; border: 1px solid #d4dad5; border-radius: 6px; font: inherit; }
+.row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.btn-primary { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn-outline { display: inline-block; background: #fff; color: var(--ink); border: 1px solid #d4dad5; padding: 8px 14px; border-radius: 6px; font-size: 13px; text-decoration: none; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.alert { padding: 12px 14px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 6px; margin-bottom: 16px; }
